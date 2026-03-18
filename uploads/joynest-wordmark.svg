@@ -1,0 +1,46 @@
+<svg width="1180" height="360" viewBox="0 0 1180 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="roofGrad" x1="140" y1="48" x2="262" y2="176" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF9808"/>
+      <stop offset="1" stop-color="#F07D00"/>
+    </linearGradient>
+    <linearGradient id="leafLeft" x1="38" y1="138" x2="186" y2="274" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFA928"/>
+      <stop offset="1" stop-color="#F37D00"/>
+    </linearGradient>
+    <linearGradient id="leafRight" x1="202" y1="118" x2="380" y2="286" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#64C7D6"/>
+      <stop offset="0.55" stop-color="#1E8DA0"/>
+      <stop offset="1" stop-color="#0E566A"/>
+    </linearGradient>
+    <linearGradient id="joyFill" x1="394" y1="118" x2="610" y2="256" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF9808"/>
+      <stop offset="1" stop-color="#F07D00"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="205" cy="242" rx="92" ry="12" fill="#D7DEE2"/>
+  <path d="M66 169C102 180 132 192 164 211C132 224 106 244 82 274C52 258 31 229 20 196C16 186 14 178 13 170L66 169Z" fill="url(#leafLeft)"/>
+  <path d="M84 114C103 124 121 133 141 144V193C109 183 81 170 58 151C56 138 57 124 58 114H84Z" fill="#2096A5"/>
+  <path d="M325 114C306 124 288 133 269 144V193C301 183 330 170 351 151C354 138 353 124 352 114H325Z" fill="#208A98"/>
+  <path d="M347 169C311 180 280 192 248 211C280 224 307 244 330 274C360 258 381 229 392 196C396 186 398 178 399 170L347 169Z" fill="url(#leafRight)"/>
+  <path d="M130 122L204 66L277 122" stroke="url(#roofGrad)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M245 78H266V114" stroke="#D66100" stroke-width="14" stroke-linecap="square"/>
+  <path d="M157 117L204 82L252 117V204H157V117Z" fill="#F9FBFC"/>
+  <path d="M157 117L170 124V182L157 176V117Z" fill="#165F71" fill-opacity="0.92"/>
+  <path d="M252 117L239 124V182L252 176V117Z" fill="#165F71" fill-opacity="0.92"/>
+  <rect x="191" y="128" width="13" height="13" rx="2.5" fill="#F59A07"/>
+  <rect x="207" y="128" width="13" height="13" rx="2.5" fill="#F59A07"/>
+  <rect x="191" y="144" width="13" height="13" rx="2.5" fill="#F59A07"/>
+  <rect x="207" y="144" width="13" height="13" rx="2.5" fill="#F59A07"/>
+  <rect x="168" y="177" width="13" height="13" rx="2.5" fill="#F59A07"/>
+  <rect x="184" y="177" width="13" height="13" rx="2.5" fill="#F59A07"/>
+  <rect x="168" y="193" width="13" height="13" rx="2.5" fill="#F59A07"/>
+  <rect x="184" y="193" width="13" height="13" rx="2.5" fill="#F59A07"/>
+  <path d="M218 202C218 187.641 229.641 176 244 176C258.359 176 270 187.641 270 202V241H218V202Z" fill="#D88700"/>
+  <path d="M225 203C225 192.507 233.507 184 244 184C254.493 184 263 192.507 263 203V241H225V203Z" fill="#F0A301"/>
+  <path d="M84 274L342 160" stroke="#F7FBFC" stroke-width="11" stroke-linecap="round"/>
+  <text x="430" y="208" fill="url(#joyFill)" font-family="Georgia, 'Times New Roman', serif" font-size="118" font-style="italic" font-weight="700">Joy</text>
+  <text x="620" y="208" fill="#0F6174" font-family="Georgia, 'Times New Roman', serif" font-size="118" font-style="italic" font-weight="700">Nest</text>
+  <path d="M557 234C592 242 624 248 666 248" stroke="#0F6174" stroke-width="5" stroke-linecap="round"/>
+  <text x="400" y="304" fill="#6F6F73" font-family="Manrope, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="8">FIND YOUR HAPPY HOME</text>
+</svg>

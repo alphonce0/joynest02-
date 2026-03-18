@@ -1,0 +1,16 @@
+<svg width="880" height="220" viewBox="0 0 880 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="wordBg" x1="24" y1="20" x2="190" y2="196" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1D6B5F"/>
+      <stop offset="1" stop-color="#C97B36"/>
+    </linearGradient>
+  </defs>
+  <rect x="18" y="16" width="172" height="188" rx="56" fill="url(#wordBg)"/>
+  <path d="M54 106L104 65L154 106" stroke="#F8FCFB" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M68 100V142C68 150.837 75.1634 158 84 158H124C132.837 158 140 150.837 140 142V100" stroke="#F8FCFB" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M92 158V121C92 112.163 99.1634 105 108 105V105C116.837 105 124 112.163 124 121V158" stroke="#F8FCFB" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M134 81C134 67.7452 144.745 57 158 57V57C171.255 57 182 67.7452 182 81V85C182 102.673 167.673 117 150 117H146" stroke="#F8FCFB" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="158" cy="81" r="6" fill="#F8FCFB"/>
+  <text x="228" y="104" fill="#17302B" font-family="Outfit, Poppins, Arial, sans-serif" font-size="74" font-weight="700" letter-spacing="1">Nestora</text>
+  <text x="232" y="145" fill="#627A74" font-family="Manrope, Arial, sans-serif" font-size="28" font-weight="600" letter-spacing="4">HOME RENTAL STUDIO</text>
+</svg>

@@ -1,0 +1,307 @@
+:root {
+  --shell-bg: #f3f2ef;
+  --shell-bg-2: #f8faf9;
+  --shell-card: rgba(255, 251, 247, 0.78);
+  --shell-card-strong: rgba(255, 252, 249, 0.9);
+  --shell-text: #164d5c;
+  --shell-muted: #6c7a80;
+  --shell-line: rgba(19, 92, 110, 0.16);
+  --shell-brand: #f58a07;
+  --shell-brand-2: #0f6174;
+  --shell-brand-3: #55bdd0;
+  --shell-brand-soft: rgba(15, 97, 116, 0.12);
+  --shell-shadow: 0 20px 52px rgba(15, 97, 116, 0.12);
+  --shell-radius: 24px;
+  --shell-sidebar: linear-gradient(180deg, #0f6174, #1a7f91 48%, #f58a07 100%);
+  --shell-sidebar-line: rgba(255, 255, 255, 0.14);
+  --shell-topbar: rgba(255, 250, 246, 0.72);
+  --shell-topbar-line: rgba(15, 97, 116, 0.08);
+}
+
+body.dark-mode {
+  --shell-bg: #0f1d22;
+  --shell-bg-2: #13282f;
+  --shell-card: rgba(24, 48, 57, 0.9);
+  --shell-card-strong: rgba(33, 65, 76, 0.94);
+  --shell-text: #edf7f9;
+  --shell-muted: #9ab0b7;
+  --shell-line: rgba(255, 255, 255, 0.14);
+  --shell-brand: #ff9d1f;
+  --shell-brand-2: #4ab3c4;
+  --shell-brand-3: #ffd27a;
+  --shell-brand-soft: rgba(74, 179, 196, 0.16);
+  --shell-shadow: 0 20px 60px rgba(0, 0, 0, 0.42);
+  --shell-sidebar: linear-gradient(180deg, #0c1d22, #133f4b 52%, #7e4300 100%);
+  --shell-sidebar-line: rgba(255, 255, 255, 0.08);
+  --shell-topbar: rgba(16, 30, 35, 0.78);
+}
+
+body {
+  font-family: 'Manrope', 'DM Sans', sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(245, 138, 7, 0.18), transparent 28%),
+    radial-gradient(circle at top right, rgba(85, 189, 208, 0.18), transparent 30%),
+    linear-gradient(180deg, var(--shell-bg), var(--shell-bg-2));
+}
+
+body,
+input,
+select,
+textarea,
+button,
+.card,
+.table,
+.alert,
+.modal-content {
+  font-family: 'Manrope', 'DM Sans', sans-serif !important;
+}
+
+h1, h2, h3, h4, h5, h6,
+.hero-title,
+.page-heading,
+.brand-mark strong,
+.listing-title,
+.house-browser-title,
+.house-title,
+.section-head h2 {
+  font-family: 'Sora', 'Outfit', sans-serif !important;
+}
+
+.app-sidebar {
+  background: var(--shell-sidebar) !important;
+}
+
+.brand-mark {
+  background: rgba(255,255,255,0.12) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+}
+
+.brand-mark img {
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,0.14));
+}
+
+.page-kicker,
+.info-pill,
+.status-pill,
+.status-tag {
+  letter-spacing: 0.12em !important;
+}
+
+.btn-brand {
+  background: linear-gradient(135deg, var(--shell-brand), #ffab2e 38%, var(--shell-brand-2)) !important;
+  border: 0 !important;
+}
+
+.btn-brand-outline {
+  border-color: var(--shell-line) !important;
+  background: rgba(255,252,249,0.56) !important;
+}
+
+body.dark-mode .btn-brand-outline {
+  background: rgba(255,255,255,0.04) !important;
+}
+
+.section-card,
+.listing-card,
+.house-browser-card,
+.feed-card,
+.quick-card,
+.metric-card,
+.conv-card,
+.auth-card,
+.profile-page,
+.live-map-container,
+.house-detail-page {
+  border-radius: 24px !important;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select,
+textarea,
+.form-control {
+  min-height: 52px;
+  border-radius: 16px !important;
+  border: 1px solid var(--shell-line) !important;
+  background: var(--shell-card-strong) !important;
+  color: var(--shell-text) !important;
+  box-shadow: 0 8px 20px rgba(15, 97, 116, 0.04), inset 0 1px 0 rgba(255,255,255,0.4) !important;
+}
+
+textarea,
+textarea.form-control {
+  min-height: 120px;
+  padding-top: 14px !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.form-control:focus {
+  border-color: rgba(15, 97, 116, 0.5) !important;
+  box-shadow: 0 0 0 4px rgba(85, 189, 208, 0.12), 0 10px 24px rgba(15, 97, 116, 0.08) !important;
+}
+
+.table,
+.table th,
+.table td {
+  border-color: var(--shell-line) !important;
+}
+
+.table thead th {
+  color: var(--shell-text);
+  font-weight: 800;
+}
+
+.alert,
+.alert-card,
+.status-note {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px 16px 56px !important;
+  border-radius: 20px !important;
+  border: 1px solid var(--shell-line) !important;
+  box-shadow: 0 16px 34px rgba(15, 97, 116, 0.08);
+  backdrop-filter: blur(14px) saturate(1.04);
+  font-weight: 700;
+}
+
+.alert::before,
+.alert-card::before,
+.status-note::before {
+  content: 'i';
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.24);
+}
+
+.alert-success,
+.alert-card.success,
+.status-note.success {
+  background: linear-gradient(135deg, rgba(223, 245, 231, 0.92), rgba(246, 255, 249, 0.88)) !important;
+  color: #205f44 !important;
+  border-color: rgba(41, 132, 90, 0.22) !important;
+}
+
+.alert-success::before,
+.alert-card.success::before,
+.status-note.success::before {
+  content: '✓';
+  background: rgba(41, 132, 90, 0.16);
+  color: #25684b;
+}
+
+.alert-danger,
+.alert-card.error,
+.status-note.error {
+  background: linear-gradient(135deg, rgba(255, 232, 232, 0.94), rgba(255, 247, 247, 0.9)) !important;
+  color: #8e2e2e !important;
+  border-color: rgba(195, 62, 62, 0.2) !important;
+}
+
+.alert-danger::before,
+.alert-card.error::before,
+.status-note.error::before {
+  content: '!';
+  background: rgba(195, 62, 62, 0.14);
+  color: #b33939;
+}
+
+.alert-warning,
+.status-note.warning {
+  background: linear-gradient(135deg, rgba(255, 244, 220, 0.94), rgba(255, 250, 238, 0.9)) !important;
+  color: #8b5a14 !important;
+  border-color: rgba(214, 146, 37, 0.22) !important;
+}
+
+.alert-warning::before,
+.status-note.warning::before {
+  content: '!';
+  background: rgba(214, 146, 37, 0.14);
+  color: #c78117;
+}
+
+.alert-info,
+.status-note.info {
+  background: linear-gradient(135deg, rgba(225, 244, 248, 0.94), rgba(245, 252, 255, 0.9)) !important;
+  color: #1d6270 !important;
+  border-color: rgba(15, 97, 116, 0.2) !important;
+}
+
+.alert-info::before,
+.status-note.info::before {
+  content: 'i';
+  background: rgba(15, 97, 116, 0.14);
+  color: #0f6174;
+}
+
+body.dark-mode .alert-success,
+body.dark-mode .alert-card.success,
+body.dark-mode .status-note.success {
+  background: linear-gradient(135deg, rgba(30, 79, 62, 0.72), rgba(19, 53, 42, 0.78)) !important;
+}
+
+body.dark-mode .alert-danger,
+body.dark-mode .alert-card.error,
+body.dark-mode .status-note.error {
+  background: linear-gradient(135deg, rgba(94, 33, 33, 0.7), rgba(64, 20, 20, 0.78)) !important;
+}
+
+body.dark-mode .alert-warning,
+body.dark-mode .status-note.warning {
+  background: linear-gradient(135deg, rgba(104, 73, 24, 0.72), rgba(76, 53, 16, 0.78)) !important;
+}
+
+body.dark-mode .alert-info,
+body.dark-mode .status-note.info {
+  background: linear-gradient(135deg, rgba(21, 71, 82, 0.74), rgba(17, 51, 58, 0.8)) !important;
+}
+
+img {
+  max-width: 100%;
+}
+
+.preview-gallery,
+.image-gallery,
+.listing-grid,
+.results-grid,
+.feed-grid,
+.feature-grid,
+.security-grid,
+.plan-grid,
+.house-list {
+  align-items: stretch;
+}
+
+@media (max-width: 991px) {
+  .app-main {
+    padding: 18px 14px 24px !important;
+  }
+
+  .page-hero,
+  .filters-card,
+  .dashboard-panel,
+  .auth-card,
+  .profile-page,
+  .live-map-container,
+  .house-detail-page {
+    padding: 20px !important;
+  }
+}

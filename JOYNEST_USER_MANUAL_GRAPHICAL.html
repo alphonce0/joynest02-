@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JoyNest User Manual</title>
+  <link rel="stylesheet" href="includes/vendor/fontawesome/css/all.min.css">
+  <style>
+    :root {
+      --bg: #f4efe8;
+      --paper: #fffdf9;
+      --ink: #123742;
+      --muted: #5f7279;
+      --line: rgba(18, 55, 66, 0.12);
+      --brand: #f58a07;
+      --brand-2: #0f6174;
+      --brand-soft: rgba(15, 97, 116, 0.08);
+      --ok: #1f7a58;
+      --warn: #b86b1e;
+      --danger: #9c3535;
+      --shadow: 0 16px 40px rgba(15, 97, 116, 0.08);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(245, 138, 7, 0.18), transparent 26%),
+        radial-gradient(circle at top right, rgba(15, 97, 116, 0.14), transparent 28%),
+        linear-gradient(180deg, #f7f2eb, #eef4f5 55%, #f7f2eb);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .manual {
+      width: 1120px;
+      max-width: calc(100% - 48px);
+      margin: 24px auto 60px;
+      display: grid;
+      gap: 24px;
+    }
+
+    .section,
+    .hero,
+    .footer-card {
+      background: rgba(255, 253, 249, 0.94);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero {
+      padding: 34px 36px 28px;
+      position: relative;
+      background:
+        radial-gradient(circle at top right, rgba(245, 138, 7, 0.16), transparent 24%),
+        linear-gradient(145deg, rgba(255, 252, 247, 0.98), rgba(242, 248, 249, 0.95));
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -50px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(15, 97, 116, 0.06);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .brand-lockup img.logo {
+      width: 86px;
+      height: 86px;
+      object-fit: contain;
+      padding: 12px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(245, 138, 7, 0.14), rgba(15, 97, 116, 0.14));
+      border: 1px solid rgba(15, 97, 116, 0.1);
+    }
+
+    .brand-lockup img.wordmark {
+      width: 260px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brand-2);
+      background: var(--brand-soft);
+    }
+
+    h1, h2, h3, h4 { margin: 0; line-height: 1.15; }
+    h1 { font-size: 42px; margin-top: 14px; max-width: 720px; }
+    h2 { font-size: 26px; }
+    h3 { font-size: 19px; }
+    h4 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+
+    .lead {
+      max-width: 780px;
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .hero-grid,
+    .two-col,
+    .three-col,
+    .four-col {
+      display: grid;
+      gap: 16px;
+    }
+
+    .hero-grid { grid-template-columns: 1.2fr 0.8fr; margin-top: 28px; }
+    .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .three-col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .four-col { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .stat,
+    .card,
+    .mini-card,
+    .workflow-step,
+    .callout {
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .stat {
+      padding: 18px 18px 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 30px;
+      margin-bottom: 6px;
+      color: var(--brand-2);
+    }
+
+    .stat span,
+    .card p,
+    .mini-card p,
+    .workflow-step p,
+    .callout p,
+    .section-intro,
+    li {
+      color: var(--muted);
+    }
+
+    .section {
+      padding: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .section-intro {
+      margin: 10px 0 0;
+      max-width: 760px;
+    }
+
+    .card {
+      padding: 20px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .card .icon,
+    .mini-card .icon,
+    .workflow-step .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(245, 138, 7, 0.18), rgba(15, 97, 116, 0.1));
+      color: var(--brand-2);
+      font-size: 18px;
+    }
+
+    .role-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brand);
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .mini-card {
+      padding: 18px;
+      display: grid;
+      gap: 10px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.95), rgba(247,250,250,0.95));
+    }
+
+    .workflow {
+      display: grid;
+      gap: 14px;
+    }
+
+    .workflow-step {
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .workflow-step strong {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: #fff;
+      font-size: 18px;
+      box-shadow: 0 12px 22px rgba(15, 97, 116, 0.16);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 97, 116, 0.12);
+      background: rgba(15, 97, 116, 0.05);
+      color: var(--brand-2);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .callout {
+      padding: 18px 20px;
+      background: linear-gradient(135deg, rgba(15, 97, 116, 0.08), rgba(245, 138, 7, 0.08));
+    }
+
+    .status-good { color: var(--ok); font-weight: 700; }
+    .status-warn { color: var(--warn); font-weight: 700; }
+    .status-danger { color: var(--danger); font-weight: 700; }
+
+    .footer-card {
+      padding: 24px 28px;
+      background: linear-gradient(135deg, rgba(15, 97, 116, 0.98), rgba(245, 138, 7, 0.92));
+      color: #fff;
+    }
+
+    .footer-card p,
+    .footer-card li {
+      color: rgba(255,255,255,0.92);
+    }
+
+    .print-note {
+      font-size: 12px;
+      color: rgba(255,255,255,0.84);
+      margin-top: 10px;
+    }
+
+    .page-break {
+      break-before: page;
+      page-break-before: always;
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .manual { width: auto; max-width: none; margin: 0; }
+      .section, .hero, .footer-card, .card, .mini-card, .workflow-step, .callout, .stat { box-shadow: none; }
+      .hero, .section, .footer-card { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="manual">
+    <section class="hero">
+      <div class="hero-top">
+        <div class="brand-lockup">
+          <img class="logo" src="uploads/joynest-logo.svg" alt="JoyNest logo">
+          <div>
+            <img class="wordmark" src="uploads/joynest-wordmark.svg" alt="JoyNest wordmark">
+            <div class="pill"><i class="fas fa-book-open"></i> Graphical System Manual</div>
+          </div>
+        </div>
+        <div class="callout" style="max-width: 290px;">
+          <h4>Document Purpose</h4>
+          <p>Complete user guide for remote testing, onboarding, daily use, and admin operations across the full JoyNest rental platform.</p>
+        </div>
+      </div>
+
+      <h1>JoyNest Production User Manual</h1>
+      <p class="lead">
+        This manual explains every major workflow in JoyNest for guests, tenants, landlords, and admins. It covers listings, applications, contracts, payments, billing, maintenance, notifications, messaging, support, security, reports, and troubleshooting.
+      </p>
+
+      <div class="hero-grid">
+        <div class="four-col">
+          <div class="stat"><strong>4</strong><span>Main user groups</span></div>
+          <div class="stat"><strong>10+</strong><span>Core business modules</span></div>
+          <div class="stat"><strong>255</strong><span>Tanzania phone format enforced</span></div>
+          <div class="stat"><strong>1</strong><span>Unified rental lifecycle</span></div>
+        </div>
+        <div class="callout">
+          <h3>System Coverage</h3>
+          <p>JoyNest supports home discovery, listing management, rental applications, approvals, contracts, payments, tenant operations, service requests, support, and reporting from one connected platform.</p>
+          <div class="tag-row">
+            <span class="tag">Tenants</span>
+            <span class="tag">Landlords</span>
+            <span class="tag">Admins</span>
+            <span class="tag">Remote Testers</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="pill"><i class="fas fa-users"></i> Roles</div>
+          <h2>Main User Roles</h2>
+          <p class="section-intro">Each role sees a different workspace and different operational tools. JoyNest uses role-based access so users only see the flows relevant to their work.</p>
+        </div>
+      </div>
+
+      <div class="four-col">
+        <article class="card">
+          <span class="icon"><i class="fas fa-eye"></i></span>
+          <div class="role-meta"><span>Guest</span><span>Discovery Only</span></div>
+          <h3>Guest User</h3>
+          <ul>
+            <li>Open homepage and features page</li>
+            <li>Browse map and house previews</li>
+            <li>Search visible listings</li>
+            <li>Register or log in</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="icon"><i class="fas fa-user"></i></span>
+          <div class="role-meta"><span>Tenant</span><span>House Seeker</span></div>
+          <h3>Tenant</h3>
+          <ul>
+            <li>Browse houses and save wishlist items</li>
+            <li>Send rental applications</li>
+            <li>Track contracts and rent payments</li>
+            <li>Request maintenance and chat with landlords</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="icon"><i class="fas fa-key"></i></span>
+          <div class="role-meta"><span>Landlord</span><span>Property Owner</span></div>
+          <h3>Landlord</h3>
+          <ul>
+            <li>Add and manage listings</li>
+            <li>Approve or reject applications</li>
+            <li>Upload contracts and record rent</li>
+            <li>Manage active tenants and maintenance</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="icon"><i class="fas fa-screwdriver-wrench"></i></span>
+          <div class="role-meta"><span>Admin</span><span>Platform Control</span></div>
+          <h3>Admin</h3>
+          <ul>
+            <li>Approve landlords and manage users</li>
+            <li>Review platform-wide applications</li>
+            <li>Monitor payments, maintenance, and support</li>
+            <li>Use reports and system billing tools</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="pill"><i class="fas fa-compass"></i> Navigation</div>
+          <h2>Shared System Navigation</h2>
+          <p class="section-intro">After login, the JoyNest interface uses one consistent shell with role-specific menus, account controls, notifications, dark mode, and language switching.</p>
+        </div>
+      </div>
+      <div class="three-col">
+        <article class="mini-card">
+          <span class="icon"><i class="fas fa-table-columns"></i></span>
+          <h3>Sidebar Workspace</h3>
+          <p>The sidebar includes Dashboard, Messages, Profile, and role-specific tools such as Houses, Applications, Payments, Billing, Maintenance, Reports, and Support.</p>
+        </article>
+        <article class="mini-card">
+          <span class="icon"><i class="fas fa-bell"></i></span>
+          <h3>Top Bar Alerts</h3>
+          <p>The top bar shows account controls and the notification bell. Clicking a notification opens the related page and marks the alert as read.</p>
+        </article>
+        <article class="mini-card">
+          <span class="icon"><i class="fas fa-language"></i></span>
+          <h3>Language Support</h3>
+          <p>The system includes English, Kiswahili, Spanish, Korean, and Chinese from the sidebar language switcher.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section page-break">
+      <div class="section-head">
+        <div>
+          <div class="pill"><i class="fas fa-house"></i> Discovery</div>
+          <h2>Homepage, Search, and Map Discovery</h2>
+          <p class="section-intro">JoyNest starts with property discovery. Guests and logged-in users can explore houses through listing previews, search, and the live map.</p>
+        </div>
+      </div>
+      <div class="three-col">
+        <article class="card">
+          <span class="icon"><i class="fas fa-magnifying-glass"></i></span>
+          <h3>Homepage Search</h3>
+          <ul>
+            <li>Search by title, location, or price</li>
+            <li>See featured and premium listings first</li>
+            <li>Open detailed house preview pages</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="icon"><i class="fas fa-map-location-dot"></i></span>
+          <h3>Live Map</h3>
+          <ul>
+            <li>View houses on an interactive map</li>
+            <li>Filter by available, booked, or pending</li>
+            <li>Use current location and radius filtering</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="icon"><i class="fas fa-image"></i></span>
+          <h3>House Preview</h3>
+          <ul>
+            <li>Open photos, location, and pricing</li>
+            <li>Review full-house or room-based listing details</li>
+            <li>Move directly into the application flow</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="pill"><i class="fas fa-user"></i> Tenant Module</div>
+          <h2>Tenant Features and Workflow</h2>
+          <p class="section-intro">The tenant workspace focuses on finding homes, applying to rent, tracking lease progress, and handling day-to-day tenancy needs after approval.</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <article class="card">
+          <h3>Tenant Tools</h3>
+          <ul>
+            <li>Browse houses and view detailed listings</li>
+            <li>Save favorite houses to wishlist</li>
+            <li>Submit rental applications</li>
+            <li>Track application status: pending, approved, rejected, cancelled, completed</li>
+            <li>Open signed contracts and lease details</li>
+            <li>Review rent payment history and remaining balance</li>
+            <li>Send maintenance or problem reports</li>
+            <li>Chat with landlords through house-linked conversations</li>
+            <li>Contact platform support</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Tenant Data Stored in Profile</h3>
+          <ul>
+            <li>Name, email, and Tanzania phone number</li>
+            <li>Occupation and personal bio</li>
+            <li>Document type and document number</li>
+            <li>Emergency contact information</li>
+            <li>Profile photo</li>
+          </ul>
+          <div class="callout">
+            <h4>Validation Rule</h4>
+            <p>Phone numbers are validated in Tanzania format and must start with <strong>255</strong>. Document information also requires the correct document type selection.</p>
+          </div>
+        </article>
+      </div>
+      <div class="workflow" style="margin-top: 18px;">
+        <div class="workflow-step">
+          <strong>1</strong>
+          <div>
+            <h3>Register and Log In</h3>
+            <p>Create a tenant account, then access the dashboard and browse houses or map-based listings.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <strong>2</strong>
+          <div>
+            <h3>Search and Apply</h3>
+            <p>Open a house, review price, photos, and availability, then submit a rental application with the required details.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <strong>3</strong>
+          <div>
+            <h3>Track Application</h3>
+            <p>Use <em>My Applications</em> to see status changes, landlord notes, lease dates, and signed contracts.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <strong>4</strong>
+          <div>
+            <h3>Manage the Tenancy</h3>
+            <p>View rent records, receive notifications, submit maintenance requests, and continue communication through the built-in message system.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section page-break">
+      <div class="section-head">
+        <div>
+          <div class="pill"><i class="fas fa-key"></i> Landlord Module</div>
+          <h2>Landlord Features and Workflow</h2>
+          <p class="section-intro">The landlord workspace manages the full property lifecycle from onboarding and listing creation to tenant approval, contracts, payments, and maintenance resolution.</p>
+        </div>
+      </div>
+      <div class="three-col">
+        <article class="mini-card">
+          <span class="icon"><i class="fas fa-house-circle-check"></i></span>
+          <h3>Listing Studio</h3>
+          <p>Create listings with title, description, location, duration, price, room setup, map coordinates, and multiple images.</p>
+        </article>
+        <article class="mini-card">
+          <span class="icon"><i class="fas fa-file-signature"></i></span>
+          <h3>Application Review</h3>
+          <p>See applicant details, occupation, phone, document type, identity number, and application notes before approval.</p>
+        </article>
+        <article class="mini-card">
+          <span class="icon"><i class="fas fa-wallet"></i></span>
+          <h3>Payment Control</h3>
+          <p>Record rent payments manually, choose payment methods, and let the balance amount calculate automatically.</p>
+        </article>
+      </div>
+      <div class="two-col" style="margin-top: 16px;">
+        <article class="card">
+          <h3>Landlord Management Features</h3>
+          <ul>
+            <li>Register and request landlord verification</li>
+            <li>Add full-house or per-room listings</li>
+            <li>Upload property images and set map location</li>
+            <li>Edit and delete owned houses</li>
+            <li>Approve or reject tenant applications</li>
+            <li>Upload lease contract files</li>
+            <li>Define lease start and end dates</li>
+            <li>Enable or disable tenant management</li>
+            <li>Message tenants directly</li>
+            <li>Review maintenance requests and respond</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Landlord Financial and Billing Tools</h3>
+          <ul>
+            <li>Rent payments for house leases</li>
+            <li>Support for M-Pesa, Tigo Pesa, Airtel Money, bank transfer, cash, and other methods</li>
+            <li>System billing for premium listings, featured listings, verification, subscriptions, and SMS bundles</li>
+            <li>Landlord payment receiver details in profile: M-Pesa, Tigo Pesa, Airtel Money, and bank information</li>
+          </ul>
+        </article>
+      </div>
+      <div class="workflow" style="margin-top: 18px;">
+        <div class="workflow-step">
+          <strong>1</strong>
+          <div>
+            <h3>Landlord Approval</h3>
+            <p>Register the landlord account, submit verification details, and wait for admin approval before using full landlord tools.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <strong>2</strong>
+          <div>
+            <h3>Create and Publish Listings</h3>
+            <p>Add a house or room-based property, upload images, place the house on the map, and save the listing.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <strong>3</strong>
+          <div>
+            <h3>Review Applications and Set Lease</h3>
+            <p>Approve or reject applicants, upload the lease contract, and activate tenant management for approved tenants when needed.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <strong>4</strong>
+          <div>
+            <h3>Operate the Tenancy</h3>
+            <p>Track rent, balances, tenant requests, contract activity, and ongoing communication in one landlord workspace.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="pill"><i class="fas fa-user-shield"></i> Admin Module</div>
+          <h2>Admin Features and Platform Oversight</h2>
+          <p class="section-intro">Admins supervise the whole rental system, including user quality, landlord onboarding, applications, payments, support, maintenance, and operational reporting.</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <article class="card">
+          <h3>Admin Control Center</h3>
+          <ul>
+            <li>Review landlord verification requests</li>
+            <li>Manage all users and user roles</li>
+            <li>Inspect all house listings</li>
+            <li>Monitor all rental applications</li>
+            <li>Track rent payment totals and outstanding balances</li>
+            <li>Review maintenance workload</li>
+            <li>Open support inbox and platform alerts</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Admin Reports and Billing</h3>
+          <ul>
+            <li>Application summary by status</li>
+            <li>Rent collected and balance outstanding</li>
+            <li>Recent maintenance and payment reports</li>
+            <li>Manual system billing records for subscriptions and premium features</li>
+            <li>Platform-wide operational visibility from the admin panel and reports module</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section page-break">
+      <div class="section-head">
+        <div>
+          <div class="pill"><i class="fas fa-layer-group"></i> Core Modules</div>
+          <h2>Cross-System Features</h2>
+          <p class="section-intro">Several modules are shared across all roles to keep the full rental process connected and easier to operate.</p>
+        </div>
+      </div>
+      <div class="three-col">
+        <article class="card">
+          <span class="icon"><i class="fas fa-bell"></i></span>
+          <h3>Notifications</h3>
+          <p>Users receive alerts for applications, payments, support, maintenance, admin notices, and messages. Clicking a notification redirects to the related page.</p>
+        </article>
+        <article class="card">
+          <span class="icon"><i class="fas fa-comments"></i></span>
+          <h3>Messaging</h3>
+          <p>Tenants and landlords can chat directly from a house-linked conversation view. The inbox groups conversations and tracks unread replies.</p>
+        </article>
+        <article class="card">
+          <span class="icon"><i class="fas fa-life-ring"></i></span>
+          <h3>Support</h3>
+          <p>Users can send support tickets to admin with a subject and detailed message. Admin handles follow-up through the support administration tools.</p>
+        </article>
+        <article class="card">
+          <span class="icon"><i class="fas fa-credit-card"></i></span>
+          <h3>System Billing</h3>
+          <p>Premium listing charges, featured listing charges, account verification, SMS bundles, and subscription records are kept separate from rent records.</p>
+        </article>
+        <article class="card">
+          <span class="icon"><i class="fas fa-chart-pie"></i></span>
+          <h3>Reports</h3>
+          <p>Admins and landlords can view reporting pages for applications, balances, payments collected, closed applications, and maintenance performance.</p>
+        </article>
+        <article class="card">
+          <span class="icon"><i class="fas fa-shield-halved"></i></span>
+          <h3>Security Center</h3>
+          <p>Users get one place to review password protection, login safety, trial status, and recommended security improvements.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="pill"><i class="fas fa-lock"></i> Rules</div>
+          <h2>Validation, Security, and Data Rules</h2>
+          <p class="section-intro">JoyNest includes validation and protection layers to improve consistency, role safety, and transaction reliability.</p>
+        </div>
+      </div>
+      <div class="three-col">
+        <article class="mini-card">
+          <h3>Phone Validation</h3>
+          <p><span class="status-good">Active rule:</span> phone inputs are normalized to Tanzania format and should begin with <strong>255</strong>.</p>
+        </article>
+        <article class="mini-card">
+          <h3>Document Validation</h3>
+          <p><span class="status-good">Active rule:</span> users choose a document type such as NIDA, Passport, Driving License, Voter ID, or Other Document before entering a document number.</p>
+        </article>
+        <article class="mini-card">
+          <h3>Session and Form Safety</h3>
+          <p><span class="status-good">Active rule:</span> protected flows use shared session handling and CSRF validation for safer admin, landlord, and tenant operations.</p>
+        </article>
+      </div>
+      <div class="callout" style="margin-top: 16px;">
+        <h3>Current Security Coverage</h3>
+        <p>Password hashing, role-based page access, shared bootstrap session handling, protected mutation flows, safer logout behavior, and notification-driven operational awareness are already part of the system.</p>
+      </div>
+    </section>
+
+    <section class="section page-break">
+      <div class="section-head">
+        <div>
+          <div class="pill"><i class="fas fa-route"></i> End-to-End Flows</div>
+          <h2>Typical JoyNest Workflows</h2>
+          <p class="section-intro">These are the main operational journeys that remote testers, admins, landlords, and tenants should use during acceptance testing.</p>
+        </div>
+      </div>
+      <div class="three-col">
+        <article class="card">
+          <h3>Tenant Rental Journey</h3>
+          <ul>
+            <li>Register account</li>
+            <li>Log in and browse houses</li>
+            <li>Open a listing and apply</li>
+            <li>Receive notification on status change</li>
+            <li>Review lease and contract details</li>
+            <li>Track rent and request maintenance</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Landlord Operations Journey</h3>
+          <ul>
+            <li>Register and obtain approval</li>
+            <li>Create listing and upload images</li>
+            <li>Review applications</li>
+            <li>Approve tenant and upload contract</li>
+            <li>Manage rent records and active tenancy</li>
+            <li>Respond to service requests</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Admin Oversight Journey</h3>
+          <ul>
+            <li>Approve landlords</li>
+            <li>Monitor users and listings</li>
+            <li>Track applications and payments</li>
+            <li>Review support and maintenance</li>
+            <li>Use reports for operational decisions</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="pill"><i class="fas fa-circle-question"></i> Troubleshooting</div>
+          <h2>Common Issues and Quick Checks</h2>
+          <p class="section-intro">Use this section during remote testing or staged deployment when something does not behave as expected.</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <article class="card">
+          <h3>Application and Access Checks</h3>
+          <ul>
+            <li>If login fails, check credentials and session freshness.</li>
+            <li>If a page does not open, confirm Apache and MariaDB are running.</li>
+            <li>If a protected page redirects, verify the user role is allowed to access that page.</li>
+            <li>If notifications do not open correctly, confirm the related target record still exists.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Remote Testing Checks</h3>
+          <ul>
+            <li>If a remote tester cannot open the system, confirm the ngrok link is still active.</li>
+            <li>The hosting PC must remain on and connected.</li>
+            <li>Apache must still be serving the JoyNest app locally.</li>
+            <li>If the tunnel closes, generate a new public testing link.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="callout" style="margin-top: 16px;">
+        <h3>Payment Reminder</h3>
+        <p><strong>Amount paid</strong> is the money received in the current record. <strong>Balance amount</strong> is the remaining unpaid amount after that payment.</p>
+      </div>
+    </section>
+
+    <section class="footer-card">
+      <h2>JoyNest Daily Best Practices</h2>
+      <ul>
+        <li>Keep all phone numbers in `255` Tanzania format.</li>
+        <li>Always choose the correct document type before entering identity numbers.</li>
+        <li>Upload clear, trustworthy house images.</li>
+        <li>Approve or reject applications promptly to keep users engaged.</li>
+        <li>Record payments immediately after receiving them.</li>
+        <li>Use tenant management only for active, signed tenancies.</li>
+        <li>Review notifications, support, and maintenance requests daily.</li>
+        <li>Change default admin passwords before public hosting.</li>
+      </ul>
+      <p class="print-note">Prepared for JoyNest system operations, remote testing, onboarding, and production handoff.</p>
+    </section>
+  </div>
+</body>
+</html>

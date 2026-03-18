@@ -1,0 +1,31 @@
+.env
+.env.local
+.env.production
+!.env.example
+
+.chrome-print/
+.edge-print/
+.tools/
+node_modules/
+joynest app/node_modules/
+joynest app/.expo/
+joynest app/android/.gradle/
+joynest app/android/app/build/
+joynest app/ios/build/
+
+tmp/
+contracts/
+uploads/documents/
+uploads/houses/
+
+cookies.txt
+login_page.html
+after_login.html
+
+server-out.log
+server-err.log
+*.log
+
+.vscode/
+Thumbs.db
+Desktop.ini

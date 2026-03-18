@@ -1,0 +1,46 @@
+<svg width="900" height="760" viewBox="0 0 900 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="roofGrad" x1="344" y1="130" x2="510" y2="292" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF9808"/>
+      <stop offset="1" stop-color="#F07D00"/>
+    </linearGradient>
+    <linearGradient id="leftLeaf" x1="210" y1="254" x2="386" y2="428" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFA928"/>
+      <stop offset="1" stop-color="#F37D00"/>
+    </linearGradient>
+    <linearGradient id="rightLeaf" x1="452" y1="218" x2="678" y2="474" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#68CCDA"/>
+      <stop offset="0.56" stop-color="#208FA1"/>
+      <stop offset="1" stop-color="#0F5B70"/>
+    </linearGradient>
+    <linearGradient id="doorGrad" x1="470" y1="338" x2="470" y2="452" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2AB16"/>
+      <stop offset="1" stop-color="#D88700"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="455" cy="470" rx="165" ry="18" fill="#DCE1E4"/>
+  <path d="M204 304C256 319 309 338 387 373C329 391 278 427 235 481C188 451 153 405 135 351C129 335 125 320 123 305L204 304Z" fill="url(#leftLeaf)"/>
+  <path d="M256 222C284 237 309 250 344 270V344C287 326 242 303 202 269C198 248 200 234 204 222H256Z" fill="#239AAA"/>
+  <path d="M655 222C627 237 602 250 567 270V344C624 326 669 303 709 269C713 248 711 234 707 222H655Z" fill="#2292A0"/>
+  <path d="M708 304C654 320 601 338 523 373C581 391 632 427 675 481C722 451 757 405 775 351C781 335 785 320 787 305L708 304Z" fill="url(#rightLeaf)"/>
+  <path d="M307 238L453 126L596 238" stroke="url(#roofGrad)" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M540 142H576V212" stroke="#D35E00" stroke-width="26" stroke-linecap="square"/>
+  <path d="M362 226L454 154L546 226V412H362V226Z" fill="#F8FBFC"/>
+  <path d="M362 226L385 239V365L362 355V226Z" fill="#165F71" fill-opacity="0.95"/>
+  <path d="M546 226L523 239V365L546 355V226Z" fill="#165F71" fill-opacity="0.95"/>
+  <rect x="428" y="250" width="24" height="24" rx="4" fill="#F59A07"/>
+  <rect x="457" y="250" width="24" height="24" rx="4" fill="#F59A07"/>
+  <rect x="428" y="279" width="24" height="24" rx="4" fill="#F59A07"/>
+  <rect x="457" y="279" width="24" height="24" rx="4" fill="#F59A07"/>
+  <rect x="382" y="348" width="24" height="24" rx="4" fill="#F59A07"/>
+  <rect x="411" y="348" width="24" height="24" rx="4" fill="#F59A07"/>
+  <rect x="382" y="377" width="24" height="24" rx="4" fill="#F59A07"/>
+  <rect x="411" y="377" width="24" height="24" rx="4" fill="#F59A07"/>
+  <path d="M478 374C478 347.49 499.49 326 526 326C552.51 326 574 347.49 574 374V471H478V374Z" fill="#D88700"/>
+  <path d="M491 377C491 356.013 508.013 339 529 339C549.987 339 567 356.013 567 377V471H491V377Z" fill="url(#doorGrad)"/>
+  <path d="M233 479L713 268" stroke="#F7FBFC" stroke-width="22" stroke-linecap="round"/>
+  <text x="210" y="604" fill="#F48100" font-family="Georgia, 'Times New Roman', serif" font-size="132" font-style="italic" font-weight="700">Joy</text>
+  <text x="423" y="604" fill="#0E5F72" font-family="Georgia, 'Times New Roman', serif" font-size="132" font-style="italic" font-weight="700">Nest</text>
+  <path d="M352 627C402 640 446 646 506 646" stroke="#0E5F72" stroke-width="7" stroke-linecap="round"/>
+  <text x="224" y="712" fill="#707275" font-family="Manrope, Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="9">FIND YOUR HAPPY HOME</text>
+</svg>

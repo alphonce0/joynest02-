@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mwongozo Rahisi wa JoyNest</title>
+  <link rel="stylesheet" href="includes/vendor/fontawesome/css/all.min.css">
+  <style>
+    :root {
+      --bg: #f5efe7;
+      --card: #fffdf9;
+      --text: #143d48;
+      --muted: #61757c;
+      --line: rgba(20, 61, 72, 0.12);
+      --brand: #f58a07;
+      --brand-2: #0f6174;
+      --soft: rgba(15, 97, 116, 0.08);
+      --shadow: 0 14px 32px rgba(15, 97, 116, 0.08);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(245, 138, 7, 0.16), transparent 24%),
+        radial-gradient(circle at top right, rgba(15, 97, 116, 0.12), transparent 26%),
+        linear-gradient(180deg, #f7f1ea, #edf4f5 55%, #f7f1ea);
+      line-height: 1.6;
+    }
+
+    .wrap {
+      width: 1080px;
+      max-width: calc(100% - 40px);
+      margin: 24px auto 56px;
+      display: grid;
+      gap: 22px;
+    }
+
+    .hero,
+    .section,
+    .footer-box {
+      background: rgba(255, 253, 249, 0.95);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero {
+      padding: 34px;
+      background:
+        radial-gradient(circle at top right, rgba(245, 138, 7, 0.14), transparent 22%),
+        linear-gradient(145deg, rgba(255, 252, 247, 0.98), rgba(241, 248, 249, 0.95));
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand img.logo {
+      width: 82px;
+      height: 82px;
+      object-fit: contain;
+      padding: 12px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(245, 138, 7, 0.14), rgba(15, 97, 116, 0.14));
+    }
+
+    .brand img.wordmark {
+      width: 250px;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--brand-2);
+      background: var(--soft);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    h1, h2, h3 { margin: 0; line-height: 1.15; }
+    h1 { font-size: 40px; margin-top: 16px; max-width: 720px; }
+    h2 { font-size: 26px; }
+    h3 { font-size: 19px; }
+
+    .lead {
+      margin: 14px 0 0;
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .stat,
+    .card,
+    .step,
+    .note {
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    .stat {
+      padding: 18px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 28px;
+      color: var(--brand-2);
+      margin-bottom: 6px;
+    }
+
+    .section {
+      padding: 28px;
+    }
+
+    .section p,
+    .card p,
+    .note p,
+    li {
+      color: var(--muted);
+    }
+
+    .card {
+      padding: 20px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(245, 138, 7, 0.18), rgba(15, 97, 116, 0.12));
+      color: var(--brand-2);
+      font-size: 18px;
+    }
+
+    .step-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .step {
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 14px;
+    }
+
+    .step strong {
+      width: 52px;
+      height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      font-size: 18px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .note {
+      padding: 18px 20px;
+      background: linear-gradient(135deg, rgba(15, 97, 116, 0.08), rgba(245, 138, 7, 0.08));
+    }
+
+    .footer-box {
+      padding: 24px 28px;
+      background: linear-gradient(135deg, rgba(15, 97, 116, 0.97), rgba(245, 138, 7, 0.92));
+      color: #fff;
+    }
+
+    .footer-box p,
+    .footer-box li {
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .page-break {
+      break-before: page;
+      page-break-before: always;
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="brand">
+        <img class="logo" src="uploads/joynest-logo.svg" alt="JoyNest logo">
+        <div>
+          <img class="wordmark" src="uploads/joynest-wordmark.svg" alt="JoyNest wordmark">
+          <div class="pill"><i class="fas fa-book"></i> Mwongozo Rahisi wa Kiswahili</div>
+        </div>
+      </div>
+
+      <h1>Mwongozo Rahisi wa Kutumia JoyNest</h1>
+      <p class="lead">
+        Huu ni mwongozo mfupi na rahisi wa kutumia mfumo wa JoyNest. Umeandaliwa kwa wapangaji, wamiliki wa nyumba, na admin ili kila mtu ajue namna ya kutumia mfumo kwa urahisi.
+      </p>
+
+      <div class="hero-grid">
+        <div class="grid-4">
+          <div class="stat"><strong>4</strong><span>Aina za watumiaji</span></div>
+          <div class="stat"><strong>1</strong><span>Mfumo mmoja wa upangishaji</span></div>
+          <div class="stat"><strong>255</strong><span>Namba za simu huanza hivyo</span></div>
+          <div class="stat"><strong>Rahisi</strong><span>Kutumia kila siku</span></div>
+        </div>
+        <div class="note">
+          <h3>JoyNest ni nini?</h3>
+          <p>JoyNest ni mfumo wa kutafuta nyumba, kutuma maombi ya kupanga, kusimamia wapangaji, kurekodi malipo, kushughulikia matengenezo, na kuwasiliana kwa urahisi.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="pill"><i class="fas fa-users"></i> Watumiaji</div>
+      <h2 style="margin-top: 12px;">Aina za Watumiaji</h2>
+      <div class="grid-4" style="margin-top: 18px;">
+        <article class="card">
+          <span class="icon"><i class="fas fa-eye"></i></span>
+          <h3>Mgeni</h3>
+          <ul>
+            <li>Kuona nyumba zilizopo</li>
+            <li>Kutumia ramani</li>
+            <li>Kusoma taarifa za nyumba</li>
+            <li>Kujisajili au kuingia</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="icon"><i class="fas fa-user"></i></span>
+          <h3>Mpangaji</h3>
+          <ul>
+            <li>Kutafuta nyumba</li>
+            <li>Kuweka nyumba kwenye wishlist</li>
+            <li>Kutuma maombi ya kupanga</li>
+            <li>Kuona malipo na taarifa</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="icon"><i class="fas fa-key"></i></span>
+          <h3>Mmiliki</h3>
+          <ul>
+            <li>Kuongeza nyumba</li>
+            <li>Kupokea maombi ya wapangaji</li>
+            <li>Kupakia mkataba</li>
+            <li>Kurekodi malipo ya kodi</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="icon"><i class="fas fa-screwdriver-wrench"></i></span>
+          <h3>Admin</h3>
+          <ul>
+            <li>Kusimamia watumiaji</li>
+            <li>Kuthibitisha landlords</li>
+            <li>Kufuatilia maombi na malipo</li>
+            <li>Kusimamia support na reports</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="pill"><i class="fas fa-right-to-bracket"></i> Kuanza</div>
+      <h2 style="margin-top: 12px;">Namna ya Kuanza Kutumia</h2>
+      <div class="step-list">
+        <div class="step">
+          <strong>1</strong>
+          <div>
+            <h3>Jisajili</h3>
+            <p>Fungua `register.php`, jaza jina, email, simu, password, na taarifa nyingine zinazohitajika.</p>
+          </div>
+        </div>
+        <div class="step">
+          <strong>2</strong>
+          <div>
+            <h3>Weka Simu Sahihi</h3>
+            <p>Namba ya simu lazima ianze na <strong>255</strong>. Mfano: `255712345678`.</p>
+          </div>
+        </div>
+        <div class="step">
+          <strong>3</strong>
+          <div>
+            <h3>Chagua Aina ya Document</h3>
+            <p>Chagua aina ya kitambulisho kama NIDA, Passport, Driving License, Voter ID, au Other Document kabla ya kuandika namba yake.</p>
+          </div>
+        </div>
+        <div class="step">
+          <strong>4</strong>
+          <div>
+            <h3>Ingia Kwenye Mfumo</h3>
+            <p>Fungua `login.php`, weka email na password, kisha utaingia kwenye dashboard yako.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section page-break">
+      <div class="pill"><i class="fas fa-house"></i> Kwa Mpangaji</div>
+      <h2 style="margin-top: 12px;">Mwongozo wa Mpangaji</h2>
+      <div class="grid-2" style="margin-top: 18px;">
+        <article class="card">
+          <h3>Kazi Muhimu za Mpangaji</h3>
+          <ul>
+            <li>Kuona nyumba zote kwenye `houses.php`</li>
+            <li>Kufungua taarifa za nyumba kwenye `view_house.php`</li>
+            <li>Kuweka nyumba kwenye wishlist</li>
+            <li>Kutuma ombi la kupanga nyumba au chumba</li>
+            <li>Kuona hali ya maombi kwenye `fetch_tenant_bookings.php`</li>
+            <li>Kuona mkataba ukiwekwa</li>
+            <li>Kuona malipo ya kodi kwenye `rent_payments.php`</li>
+            <li>Kutuma ombi la matengenezo</li>
+            <li>Kutuma message kwa landlord</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Maana ya Hali za Maombi</h3>
+          <ul>
+            <li><strong>Pending</strong> = ombi bado linapitiwa</li>
+            <li><strong>Approved</strong> = ombi limekubaliwa</li>
+            <li><strong>Rejected</strong> = ombi limekataliwa</li>
+            <li><strong>Cancelled</strong> = ombi limeondolewa</li>
+            <li><strong>Completed</strong> = mchakato umefika mwisho</li>
+          </ul>
+          <div class="note">
+            <h3>Malipo ya Kodi</h3>
+            <p><strong>Amount paid</strong> ni kiasi kilicholipwa. <strong>Balance amount</strong> ni kiasi kilichobaki kulipwa.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="pill"><i class="fas fa-key"></i> Kwa Mmiliki</div>
+      <h2 style="margin-top: 12px;">Mwongozo wa Landlord</h2>
+      <div class="grid-2" style="margin-top: 18px;">
+        <article class="card">
+          <h3>Kazi Muhimu za Landlord</h3>
+          <ul>
+            <li>Kujisajili kama landlord na kusubiri approval</li>
+            <li>Kuongeza nyumba kwenye `add_house.php`</li>
+            <li>Kuweka picha za nyumba</li>
+            <li>Kuweka location kwenye ramani</li>
+            <li>Kuona nyumba zako kwenye `my_houses.php`</li>
+            <li>Kukubali au kukataa maombi ya wapangaji</li>
+            <li>Kupakia mkataba wa upangaji</li>
+            <li>Kurekodi malipo ya kodi</li>
+            <li>Kusimamia matengenezo</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Hatua za Kawaida</h3>
+          <ul>
+            <li>Ongeza nyumba</li>
+            <li>Subiri maombi ya wapangaji</li>
+            <li>Chunguza taarifa za mpangaji</li>
+            <li>Approve au reject ombi</li>
+            <li>Weka tarehe za mkataba</li>
+            <li>Pakia contract file</li>
+            <li>Anza kufuatilia kodi na taarifa za tenant</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="pill"><i class="fas fa-user-shield"></i> Kwa Admin</div>
+      <h2 style="margin-top: 12px;">Mwongozo wa Admin</h2>
+      <div class="grid-3" style="margin-top: 18px;">
+        <article class="card">
+          <span class="icon"><i class="fas fa-id-card"></i></span>
+          <h3>Landlord Requests</h3>
+          <p>Admin anaweza kuona maombi ya landlords na kuyakubali au kuyakataa.</p>
+        </article>
+        <article class="card">
+          <span class="icon"><i class="fas fa-users"></i></span>
+          <h3>Manage Users</h3>
+          <p>Admin anaweza kuona watumiaji wote, roles zao, na kusimamia akaunti zao.</p>
+        </article>
+        <article class="card">
+          <span class="icon"><i class="fas fa-chart-line"></i></span>
+          <h3>Reports</h3>
+          <p>Admin anaweza kuona applications, payments, balances, maintenance, na taarifa za mfumo mzima.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section page-break">
+      <div class="pill"><i class="fas fa-layer-group"></i> Vipengele vya Pamoja</div>
+      <h2 style="margin-top: 12px;">Vipengele Vinavyotumiwa na Wote</h2>
+      <div class="grid-3" style="margin-top: 18px;">
+        <article class="card">
+          <span class="icon"><i class="fas fa-bell"></i></span>
+          <h3>Notifications</h3>
+          <p>Ukibonyeza notification, mfumo unaenda moja kwa moja kwenye page husika.</p>
+        </article>
+        <article class="card">
+          <span class="icon"><i class="fas fa-comments"></i></span>
+          <h3>Messages</h3>
+          <p>Mpangaji na landlord wanaweza kuwasiliana moja kwa moja ndani ya mfumo.</p>
+        </article>
+        <article class="card">
+          <span class="icon"><i class="fas fa-life-ring"></i></span>
+          <h3>Support</h3>
+          <p>Kama kuna tatizo, mtumiaji anaweza kutuma ujumbe kwa admin kupitia `support.php`.</p>
+        </article>
+        <article class="card">
+          <span class="icon"><i class="fas fa-wallet"></i></span>
+          <h3>Rent Payments</h3>
+          <p>Malipo ya kodi yanaonyesha kiasi kilicholipwa, kilichobaki, due date, na status ya malipo.</p>
+        </article>
+        <article class="card">
+          <span class="icon"><i class="fas fa-credit-card"></i></span>
+          <h3>System Billing</h3>
+          <p>Hii ni kwa huduma za mfumo kama featured listing, premium, verification, na subscription. Sio kodi ya nyumba.</p>
+        </article>
+        <article class="card">
+          <span class="icon"><i class="fas fa-shield-halved"></i></span>
+          <h3>Security Center</h3>
+          <p>Hapa mtumiaji anaweza kuona usalama wa akaunti na kwenda kubadilisha password au settings za login.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="pill"><i class="fas fa-triangle-exclamation"></i> Matatizo ya Kawaida</div>
+      <h2 style="margin-top: 12px;">Jinsi ya Kujisaidia Haraka</h2>
+      <div class="grid-2" style="margin-top: 18px;">
+        <article class="card">
+          <h3>Kama page haifunguki</h3>
+          <ul>
+            <li>Angalia Apache ipo ON</li>
+            <li>Angalia MySQL/MariaDB ipo ON</li>
+            <li>Hakiki ume-login kwa role sahihi</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Kama mtu wa mbali haoni mfumo</h3>
+          <ul>
+            <li>Hakiki ngrok link bado ipo active</li>
+            <li>Hakiki PC yako bado imewashwa</li>
+            <li>Hakiki internet ipo</li>
+          </ul>
+        </article>
+      </div>
+      <div class="note" style="margin-top: 16px;">
+        <h3>Ushauri Muhimu</h3>
+        <p>Tumia namba za simu za `255`, weka taarifa sahihi za document, jibu maombi ya wapangaji mapema, na hakikisha admin password imebadilishwa kabla ya production.</p>
+      </div>
+    </section>
+
+    <section class="footer-box">
+      <h2>Hitimisho</h2>
+      <p>JoyNest imeundwa kusaidia safari nzima ya upangishaji wa nyumba: kutafuta nyumba, kutuma maombi, kukubaliwa, kusaini mkataba, kulipa kodi, kufuatilia taarifa, na kushughulikia matengenezo.</p>
+      <ul>
+        <li>Mpangaji anatafuta na kutuma ombi</li>
+        <li>Landlord anasimamia nyumba na wapangaji</li>
+        <li>Admin anasimamia mfumo wote</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>
